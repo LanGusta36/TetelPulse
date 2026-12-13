@@ -780,13 +780,14 @@
     }, 240);
   }
 
-  function info(x) {
+ function info(x) {
     if (!x.ok) return { txt: 'Még nem tanult', cls: '' };
     if (!x.last) return { txt: 'Új • Még nem ismételt', cls: 'new' };
     const d = new Date(x.last), now = new Date();
-    const diff = Math.floor(Math.abs(now - d) / 86400000);
-    if (d.toDateString() === now.toDateString()) return { txt: `Ma ismételve (${x.cnt}x)`, cls: 'done' };
-    if (diff === 1) return { txt: `Tegnap ismételve (${x.cnt}x)`, cls: '' };
+    const dMid = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const nowMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((nowMid - dMid) / 86400000);
+    if (diff <= 0) return { txt: `Ma ismételve (${x.cnt}x)`, cls: 'done' };
     return { txt: `${diff} napja ismételve (${x.cnt}x)`, cls: '' };
   }
 
